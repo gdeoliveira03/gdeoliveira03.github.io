@@ -73,7 +73,7 @@ header,#info,#ctl,#all{position:relative;z-index:1}
 #keys button{min-height:44px;border:2px solid var(--c);border-radius:22px;background:var(--c);color:light-dark(#fff,#15181b);font-weight:600;padding:2px 16px;transition:background-color .15s,color .15s}
 #keys .dk{color:#15181b}
 #keys button[aria-pressed=false]{background:transparent;color:var(--ink)!important;text-decoration:line-through}
-#say{color:var(--soft);font-size:.9375rem;min-height:1.5em}
+#say{color:var(--soft);font-size:.9375rem}
 
 #all{padding-block:56px 40px}
 #all ul{margin-top:14px;border-top:3px solid var(--ink)}
@@ -107,7 +107,7 @@ footer{padding-block:20px 48px;color:var(--soft);display:flex;flex-wrap:wrap;gap
   <section id="ctl" aria-label="Trains and sound">
    <button id="play"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="ico" d="M4 2l14 8-14 8z"/></svg><span id="plab">Run trains with sound</span></button>
    <div id="keys" role="group" aria-label="Lines"></div>
-   <p id="say" role="status">Trains play each stop and dot they cross. Nothing else makes a sound.</p>
+   <p id="say" role="status"></p>
   </section>
   <svg id="map" role="group" aria-label="Map of projects. Each stop is a button."></svg>
   <section id="info" aria-live="polite"></section>
@@ -248,19 +248,17 @@ function pulse({id,l,stop}){
  r.style.stroke=`var(--${l})`;
  r.animate(still.matches?[{opacity:1},{opacity:0}]:[{opacity:1,r:'18px'},{opacity:0,r:'46px'}],o);
 }
-const idle=$('#say').textContent;
 function begin(){STEP=60/S.bpm/4;step=0;hits=[];t0=next=ac.currentTime+.08;out.gain.cancelScheduledValues(0);out.gain.setValueAtTime(S.vol,ac.currentTime)}
 async function start(){
- try{if(!ac)setup();await ac.resume()}catch{$('#say').textContent='This browser blocked the sound. Try again, or open the page in another browser.';return}
+ try{if(!ac)setup();await ac.resume();$('#say').textContent=''}catch{$('#say').textContent='This browser blocked the sound. Try again, or open the page in another browser.';return}
  if(running)return;
  running=true;wire();begin();timer=setInterval(tick,30);tick();frame();
  root.classList.add('night');$('#plab').textContent='Stop the trains';$('#ico').setAttribute('d','M3 3h14v14H3z');
- $('#say').textContent='Turn a line off to silence its train.';
 }
 function stop(){
  running=false;clearInterval(timer);cancelAnimationFrame(raf);out.gain.setTargetAtTime(0,ac.currentTime,.04);
  for(const l of ids)$('#t-'+l).style.display='none';
- root.classList.remove('night');$('#plab').textContent='Run trains with sound';$('#ico').setAttribute('d','M4 2l14 8-14 8z');$('#say').textContent=idle;
+ root.classList.remove('night');$('#plab').textContent='Run trains with sound';$('#ico').setAttribute('d','M4 2l14 8-14 8z');
 }
 
 /* ---- controls ---- */
