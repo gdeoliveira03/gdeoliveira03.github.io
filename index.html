@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gabriel De Oliveira, software engineer</title>
+<meta name="description" content="Software engineer in New York. Games, apps, AI and cloud projects on a transit map, with trains that play a note at every stop.">
+<meta property="og:title" content="Gabriel De Oliveira, software engineer">
+<meta property="og:description" content="Software engineer in New York. Games, apps, AI and cloud projects on a transit map, with trains that play a note at every stop.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gdeoliveira03.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 16h32' stroke='%23d42a33' stroke-width='8'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23fff' stroke='%2315181b' stroke-width='5'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#121416);--ink:light-dark(#15181b,#f3f2ee);--soft:light-dark(#50585f,#b3b8bb);
+--water:light-dark(#d5e8ec,#1b262a);--plate:light-dark(#15181b,#f3f2ee);--onplate:light-dark(#fff,#121416);
+--rule:light-dark(#d3d8da,#353b3f);--stop:light-dark(#fff,#121416);
+--games:light-dark(#d42a33,#ff6b6f);--apps:light-dark(#1f5be0,#6f9bff);--ai:light-dark(#f2a900,#ffc02e);--cloud:light-dark(#0a7d5c,#25bf92)}
+:root.night{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.5 Overpass,"Trebuchet MS",sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+::selection{background:var(--ai);color:#15181b}
+h1,h2,p,ul{margin:0}p,dd{text-wrap:pretty;max-width:66ch}ul{padding:0;list-style:none}
+h1{font-size:clamp(2rem,4vw,2.875rem);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.75rem;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--apps);outline-offset:3px}
+header,main,footer{max-width:1240px;margin-inline:auto;padding-inline:max(16px,3vw)}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;padding-block:24px 12px}
+header p{color:var(--soft);margin-top:4px}
+nav{display:flex;flex-wrap:wrap;gap:0 24px}
+nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-decoration-thickness:2px;text-underline-offset:.2em}
+
+#board{position:relative;display:grid;gap:24px}
+#map{display:block;width:100%;height:auto;overflow:visible;clip-path:inset(-400px -100vw 0 -100vw)}
+header,#info,#ctl,#all{position:relative;z-index:1}
+#map text{font:600 18px Overpass,"Trebuchet MS",sans-serif;fill:var(--ink)}
+#map .water{fill:var(--water)}
+.line{fill:none;stroke-width:10;stroke-linecap:round;transition:opacity .25s}
+.plan{stroke-dasharray:2 16;stroke-width:8}
+.off{opacity:.16}
+.st{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.st .hit{stroke:transparent;stroke-width:52;stroke-linecap:round}
+.st .o{stroke:var(--ink);stroke-width:26;stroke-linecap:round}
+.st .i{stroke:var(--stop);stroke-width:16;stroke-linecap:round;transition:stroke .15s}
+@media(hover:hover){.st:hover .i{stroke:var(--rule)}}
+.st[aria-pressed=true] .i{stroke:var(--ink)}
+#map .st[aria-pressed=true] text{font-weight:800}
+.st:focus-visible .o{stroke:var(--apps);stroke-width:34}
+.ring{fill:none;stroke-width:5;pointer-events:none;opacity:0}
+.beat{fill:var(--stop);pointer-events:none;transition:opacity .25s}
+.train{pointer-events:none}
+.train rect{stroke:var(--bg);stroke-width:2.5}
+
+#info{display:flex;flex-direction:column;gap:10px}
+#info .top{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+#info .state{font-weight:600;color:var(--soft)}
+#info dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;margin:0}
+#info dt{color:var(--soft)}#info dd{margin:0}
+#info .go{display:flex;flex-wrap:wrap;gap:0 22px;font-weight:600}
+#info .go a{min-height:44px;display:inline-flex;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.tag::before{content:"";width:20px;height:8px;border-radius:4px;background:var(--c)}
+
+#ctl{display:grid;gap:12px;align-content:start}
+#play{min-height:52px;border:0;border-radius:26px;padding:4px 22px 4px 18px;white-space:nowrap;background:var(--plate);color:var(--onplate);font-weight:800;display:inline-flex;align-items:center;gap:10px;justify-self:start;transition:transform .15s ease-out}
+#play:active{transform:scale(.96)}
+#play svg{width:20px;height:20px;fill:currentColor;flex:none}
+#keys{display:flex;flex-wrap:wrap;gap:8px}
+#keys button{min-height:44px;border:2px solid var(--c);border-radius:22px;background:var(--c);color:light-dark(#fff,#15181b);font-weight:600;padding:2px 16px;transition:background-color .15s,color .15s}
+#keys .dk{color:#15181b}
+#keys button[aria-pressed=false]{background:transparent;color:var(--ink)!important;text-decoration:line-through}
+#say{color:var(--soft);font-size:.9375rem;min-height:1.5em}
+
+#all{padding-block:56px 40px}
+#all ul{margin-top:14px;border-top:3px solid var(--ink)}
+#all li{display:grid;grid-template-columns:minmax(0,13fr) minmax(0,24fr) minmax(0,10fr) minmax(0,6fr);gap:4px 24px;padding-block:14px;border-bottom:1px solid var(--rule);align-items:baseline}
+#all li b{font-weight:800;font-size:1.125rem}
+#all b a,footer a{display:inline-block;padding-block:10px;margin-block:-10px}
+#all li span.ls{display:flex;flex-wrap:wrap;gap:0 14px}
+#all li em{font-style:normal;font-weight:600}
+footer{padding-block:20px 48px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+
+@media(min-width:77.5em){
+ #map{margin-top:32px}
+ #info{position:absolute;left:57%;right:0;top:0}
+ #ctl{position:absolute;left:47.5%;width:44%;top:64.6%}
+}
+@media(min-width:41.25em) and (max-width:77.49em){
+ #board{grid-template-columns:minmax(0,430px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:32px}
+ #map{grid-area:1/1/3/2}#info{grid-area:1/2;min-height:330px}#ctl{grid-area:2/2}
+}
+@media(max-width:41.24em){#all li{grid-template-columns:minmax(0,1fr) auto}#all li p{grid-column:1/3;grid-row:2}#all li .ls{grid-column:1/3;grid-row:3}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>Gabriel De Oliveira</h1><p>Software engineer in New York. Pick a stop to see the project.</p></div>
+ <nav aria-label="Profile"><a id="resume" href="Gabriel_De_Oliveira_Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="https://github.com/gdeoliveira03">GitHub</a><a href="https://www.linkedin.com/in/gabrieldeo-swe/">LinkedIn</a></nav>
+</header>
+<main>
+ <div id="board">
+  <section id="ctl" aria-label="Trains and sound">
+   <button id="play"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="ico" d="M4 2l14 8-14 8z"/></svg><span id="plab">Run trains with sound</span></button>
+   <div id="keys" role="group" aria-label="Lines"></div>
+   <p id="say" role="status">Trains play each stop and dot they cross. Nothing else makes a sound.</p>
+  </section>
+  <svg id="map" role="group" aria-label="Map of projects. Each stop is a button."></svg>
+  <section id="info" aria-live="polite"></section>
+ </div>
+ <section id="all"><h2>All stops</h2><ul id="list"></ul></section>
+</main>
+<footer><a href="https://www.linkedin.com/in/gabrieldeo-swe/">Message me on LinkedIn</a></footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const L={games:'Games',apps:'Apps',ai:'AI',cloud:'Cloud'};
+const gh='https://github.com/gdeoliveira03/';
+const P=[
+ {id:'afk',n:'AFKPatches',l:['games','apps','ai'],s:'In progress',what:'Tells PC gamers what changed in a game since they last played, with a link to the official post behind every claim.',me:'Solo project, open source',w:'TypeScript, Postgres',go:[['View code',gh+'afkpatches']]},
+ {id:'ember',n:'Last Ember',l:['games'],s:'Live',what:'An idle game you can actually finish. Strike the last ember of the sun, carry its cinders home and thaw the world.',me:'Solo project, runs in the browser and works offline',w:'JavaScript, Canvas, Web Audio, no dependencies',go:[['Play Last Ember','https://gdeoliveira03.github.io/last-ember/'],['View code',gh+'last-ember']]},
+ {id:'device',n:'DeviceCheck',l:['games'],s:'Live',what:'A Roblox Studio plugin that previews a game’s interface on every screen size and flags mobile layout problems.',me:'Solo project, sold on the Creator Store',w:'Luau',go:[['View on the Creator Store','https://create.roblox.com/store/asset/125085879960315']]},
+ {id:'brain',n:'Dr Brain',l:['games','apps','ai'],s:'Live',what:'A site of browser puzzle games that people can play by hand and AI agents can play through an API.',me:'Built player accounts, the leaderboard, undo and redo, and saved sessions',w:'Go, GraphQL, Svelte, TypeScript, PostgreSQL',go:[['Play Dr Brain','https://drbrain.wricardo.net/']]},
+ {id:'booty',n:'Lost in the Booty',l:['games'],s:'Finished',what:'A pirate roguelike. You play as Scruffy, an undead pirate with elemental powers, and fight through dungeons where every boss you beat makes you stronger.',me:'Built the dungeons with procedural generation and wrote the AI behavior for the enemies and bosses',w:'Unity, C#',go:[['View code',gh+'Lost-In-The-Booty']]},
+ {id:'nirali',n:'Nirali Beauty',l:['apps','cloud'],s:'Finished',what:'A full-stack store for luxury beauty products, built on microservices with secure sign-in.',me:'Built user sign-in and the password reset flow, and set up the AWS network: subnets, gateways, routing and load balancer',w:'Spring Boot, React, AWS, Jenkins, Docker',go:[]},
+ {id:'nemours',n:'Nemours',l:['apps'],s:'Finished',what:'Nemours Family Resource Center: a mobile app that connects people who need support with organizations that can provide it.',me:'Built the request feed, sorting and filtering by distance, and address autocomplete',w:'Flutter, Supabase, Mapbox',go:[]},
+ {id:'pilot',n:'McPilot',l:['ai','cloud'],s:'Finished',what:'A VS Code extension that turns plain English into a Terraform template, ready to run on AWS.',me:'Integrated Azure OpenAI with automatic retries, and engineered the prompt template that turns plain-English requests into clean, code-only Terraform',w:'Node.js, VS Code API, Azure OpenAI, AWS',go:[['View on the VS Code Marketplace','https://marketplace.visualstudio.com/items?itemName=mcpilot.mcpilot']]}];
+const by=Object.fromEntries(P.map(p=>[p.id,p]));
+/* Which project each line calls at, in order. The song decides when (which 16th step). */
+const R={games:['booty','ember','device','brain','afk'],apps:['nemours','nirali','brain','afk'],ai:['brain','afk','pilot'],cloud:['nirali','pilot']};
+
+/* ---- map, wide and tall. st: project -> [x1,y1,x2,y2,labelX,labelY,anchor], the two ends of its marker ---- */
+const round=(pts,r=26)=>pts.map((p,i)=>{
+ if(!i)return`M${p}`;if(i==pts.length-1)return`L${p}`;
+ const a=pts[i-1],b=pts[i+1],t=q=>{const d=Math.hypot(q[0]-p[0],q[1]-p[1]),k=Math.min(r,d/2)/d;return[p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k]};
+ return`L${t(a)}Q${p} ${t(b)}`}).join('');
+const wide={vb:'40 -44 1130 664',water:'M760 -300L-300 760H180L1240 -300Z',
+ path:{games:[[110,130],[500,130],[670,300],[910,300]],apps:[[110,470],[410,470],[568,312],[910,312]],ai:[[710,324],[1010,324],[1092,406],[1092,562]],cloud:[[330,482],[400,482],[480,562],[1080,562]]},
+ plan:[[1080,562],[1080,411],[1005,336],[910,336]],
+ st:{booty:[110,130,110,130,110,172,'middle'],ember:[270,130,270,130,270,172,'middle'],device:[430,130,430,130,430,172,'middle'],brain:[710,300,710,324,710,276,'middle'],afk:[910,300,910,336,910,276,'middle'],nemours:[110,470,110,470,110,442,'middle'],nirali:[330,470,330,482,330,442,'middle'],pilot:[1080,562,1092,562,1086,604,'middle']}};
+const tall={vb:'30 20 400 760',water:'M-60 560L900 -400V-210L-60 750Z',
+ path:{games:[[70,60],[70,300],[150,380],[150,570]],apps:[[318,60],[318,262],[162,418],[162,570]],ai:[[174,430],[174,590],[330,746]],cloud:[[330,190],[330,746]]},
+ plan:[[330,729],[186,585],[186,570]],
+ st:{booty:[70,60,70,60,94,66,'start'],ember:[70,150,70,150,94,156,'start'],device:[70,240,70,240,94,246,'start'],brain:[150,430,174,430,202,436,'start'],afk:[150,570,186,570,212,576,'start'],nemours:[318,60,318,60,342,66,'start'],nirali:[318,190,330,190,294,196,'end'],pilot:[330,746,330,746,356,752,'start']}};
+
+/* ---- sound tools ---- */
+const hz=m=>440*2**((m-69)/12);
+let ac,out,noise,timer=0,raf=0,next=0,step=0,t0=0,STEP=1,bus={},hits=[];
+function setup(){
+ ac=new AudioContext();
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-8;comp.ratio.value=3;comp.release.value=.12;
+ out=ac.createGain();out.connect(comp);comp.connect(ac.destination);
+ noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ wire();
+}
+/* Fresh channels for each run, so old tails fade instead of ringing over a restart. */
+function wire(){for(const l in bus)bus[l].gain.setTargetAtTime(0,ac.currentTime,.05);bus={};for(const l in L){bus[l]=ac.createGain();bus[l].gain.value=on[l]?1:0;bus[l].connect(out)}}
+const env=(t,v,d,to,a=.004)=>{const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d);g.connect(to);return g};
+const osc=(type,f,t,d,to)=>{const o=ac.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);o.connect(to);o.start(t);o.stop(t+d+.05);return o};
+const filt=(type,f,q,to)=>{const b=ac.createBiquadFilter();b.type=type;b.frequency.value=f;b.Q.value=q;b.connect(to);return b};
+const hiss=(t,d,v,type,f,l)=>{const s=ac.createBufferSource();s.buffer=noise;s.connect(filt(type,f,1,env(t,v,d,bus[l])));s.start(t);s.stop(t+d+.05)};
+const kick=(l,t,v,f,d)=>osc('sine',f,t,d,env(t,v,d,bus[l])).frequency.exponentialRampToValueAtTime(44,t+.09);
+
+/* ---- song: Rhodes house ----
+   note: every stop owns one note, on every line that calls there, for the whole song.
+   dot:  every pitched dot owns one note too. B lists all dots, pitched or drum.
+   oct:  eight bars of octave shifts per line. Octaves are the only thing that ever changes.
+   at:   the step each stop falls on. swing: how late the off-steps land, as a share of a step. */
+const fold=(m,b)=>b+((m-b)%12+12)%12;                       /* same note, moved into the octave that starts at b */
+const tri=(m,q)=>[m,m+(q?4:3),m+7,m+(q?11:10)];              /* chord built on the stop's own note */
+const ep=(l,t,m,v,d)=>{                                     /* electric piano */
+ const f=hz(m),g=filt('lowpass',3200,.7,env(t,v,d,bus[l],.006)),o=osc('sine',f,t,d,g),k=ac.createGain();
+ k.gain.setValueAtTime(f*1.5,t);k.gain.exponentialRampToValueAtTime(f*.08,t+d*.5);k.connect(o.frequency);osc('sine',f,t,d,k);osc('sine',f*7,t,.09,env(t,v*.1,.08,bus[l]))};
+const bass=(l,t,m,v,d)=>{const g=filt('lowpass',600,1,env(t,v,d,bus[l]));for(const w of['sine','triangle'])osc(w,hz(m),t,d,g)};
+
+const S={
+ bpm:120,vol:.4,swing:.16,note:{booty:65,ember:68,device:72,brain:63,afk:65,nemours:65,nirali:60,pilot:60},
+  at:{games:[0,3,7,10,16],apps:[0,6,11,16],ai:[0,6,16],cloud:[0,16]},B:{games:[14],apps:[3,9,14],ai:[2,4,10,12,14],cloud:[4,8,12]},
+  dot:{games:{14:60},apps:{3:65,9:60,14:63}},oct:{games:[0,0,0,12],apps:[0,0,0,0,0,0,0,12],ai:[0,12],cloud:[0]},
+  v:{cloud(t){kick('cloud',t,.85,125,.3)},
+   apps(t,{stop,m,o}){bass('apps',t,fold(m,29)+o,.55,stop?.34:.18)},
+   games(t,{stop,m,o}){const r=fold(m,51);for(const i of tri(0,[8,3].includes(m%12)))ep('games',t,r+i+o,stop?.12:.06,stop?.95:.35)},
+   ai(t,{stop,m,o,at}){if(at%8==4)hiss(t,.15,.4,'bandpass',1500,'ai');else hiss(t,.09,.17,'highpass',7500,'ai');if(stop)ep('ai',t,fold(m,72)+o,.09,.5)}}
+};
+const on={games:true,apps:true,ai:true,cloud:true};
+let cur='afk',geo={},running=false;
+
+/* ---- drawing ---- */
+const map=$('#map'),root=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)'),mq=matchMedia('(min-width:77.5em)'),phone=matchMedia('(max-width:41.24em)');
+const ids=Object.keys(L);
+function draw(){
+ const T=mq.matches?wide:tall,mid=id=>{const[x,y,X,Y]=T.st[id];return[(x+X)/2,(y+Y)/2]};
+ map.setAttribute('viewBox',T.vb);
+ map.innerHTML=`<path class="water" d="${T.water}"/><path class="line plan" data-l="cloud" style="stroke:var(--cloud)" d="${round(T.plan)}"><title>Planned: cloud work for AFKPatches</title></path>`+
+ ids.map(l=>`<path class="line" id="p-${l}" data-l="${l}" style="stroke:var(--${l})" d="${round(T.path[l])}"/>`).join('')+'<g id="beats"></g>'+
+ P.map(p=>{const[x,y,X,Y,tx,ty,an]=T.st[p.id],[a,b]=mid(p.id),ln=c=>`<line class="${c}" x1="${x}" y1="${y}" x2="${X+.01}" y2="${Y}"/>`;
+  return`<g class="st" id="s-${p.id}" data-id="${p.id}" role="button" tabindex="0" aria-label="${p.n}, ${p.l.map(l=>L[l]).join(', ')}" aria-pressed="${p.id==cur}">${ln('hit')+ln('o')+ln('i')}<text x="${tx}" y="${ty}" text-anchor="${an}">${p.n}</text></g>`+
+   p.l.map(l=>`<circle class="ring" id="r-${p.id}-${l}" cx="${a}" cy="${b}" r="20"/>`).join('')}).join('')+
+ ids.map(l=>`<g class="train" id="t-${l}" style="display:none"><rect x="-17" y="-8" width="34" height="16" rx="6" fill="var(--ink)"/><rect x="5" y="-4" width="7" height="8" rx="2" style="fill:var(--${l});stroke:none"/></g>`).join('');
+ geo={};
+ for(const l of ids){
+  const el=$('#p-'+l),len=el.getTotalLength(),K=400,pts=Array.from({length:K+1},(_,i)=>el.getPointAtLength(len*i/K));
+  geo[l]={el,len,at:R[l].map((id,n)=>{const[x,y]=mid(id);let m=1e9,k=0;pts.forEach((q,i)=>{const d=Math.hypot(q.x-x,q.y-y);if(d<m){m=d;k=i}});return[S.at[l][n],len*k/K]})};
+ }
+ $('#beats').innerHTML=ids.map(l=>S.B[l].map(s=>{const q=geo[l].el.getPointAtLength(along(l,s));return`<circle class="beat" id="b-${l}-${s}" data-l="${l}" cx="${q.x}" cy="${q.y}" r="3.2"/>`}).join('')).join('');
+ dim();
+}
+function along(l,q){const a=geo[l].at;let i=0;while(i<a.length-2&&q>a[i+1][0])i++;const[s1,d1]=a[i],[s2,d2]=a[i+1];return d1+(d2-d1)*Math.min(1,(q-s1)/(s2-s1))}
+function dim(){for(const e of document.querySelectorAll('.line,.beat'))e.classList.toggle('off',!on[e.dataset.l])}
+const tags=p=>p.l.map(l=>`<span class="tag" style="--c:var(--${l})">${L[l]}</span>`).join('');
+function pick(id,user){
+ cur=id;const p=by[id];
+ for(const e of document.querySelectorAll('.st'))e.setAttribute('aria-pressed',e.dataset.id==id);
+ $('#info').innerHTML=`<div class="top"><h2>${p.n}</h2><span class="state">${p.s}</span></div><div class="top">${tags(p)}</div><p>${p.what}</p><dl><dt>My part</dt><dd>${p.me}</dd><dt>Built with</dt><dd>${p.w}</dd></dl>${p.go.length?`<div class="go">${p.go.map(([t,u])=>`<a href="${u}">${t}</a>`).join('')}</div>`:''}`;
+ if(user&&phone.matches)$('#info').scrollIntoView({block:'center',behavior:still.matches?'auto':'smooth'});
+}
+
+/* ---- running ---- */
+function play(s,t){
+ const c=s%32,at=c<=16?c:32-c,bar=Math.floor(s/16);
+ if(at%2)t+=STEP*S.swing;
+ for(const l of ids){
+  const n=S.at[l].indexOf(at),stop=n>=0,id=stop?R[l][n]:'';
+  if(!stop&&!S.B[l].includes(at))continue;
+  const o=S.oct[l],m=stop?S.note[id]:S.dot[l]?.[at];
+  S.v[l](t,{stop,at,m,o:o[bar%o.length]});hits.push({t,l,id:stop?`r-${id}-${l}`:`b-${l}-${at}`,stop});
+ }
+}
+function tick(){while(next<ac.currentTime+.14){play(step,next);next+=STEP;step++}}
+function frame(){
+ const now=ac.currentTime,p=Math.max(0,(now-t0)/STEP)%32,q=p<16?p:32-p;
+ if(!still.matches)for(const l of ids){
+  const d=along(l,q),el=geo[l].el,A=el.getPointAtLength(d),B=el.getPointAtLength(Math.min(geo[l].len,d+2)),C=el.getPointAtLength(Math.max(0,d-2));
+  const r=Math.atan2(B.y-C.y,B.x-C.x)*180/Math.PI+(p<16?0:180),t=$('#t-'+l);
+  t.setAttribute('transform',`translate(${A.x} ${A.y}) rotate(${r})`);t.style.display=on[l]?'':'none';
+ }
+ hits=hits.filter(h=>{if(h.t>now)return true;if(on[h.l])pulse(h);return false});
+ raf=requestAnimationFrame(frame);
+}
+function pulse({id,l,stop}){
+ const r=document.getElementById(id);if(!r)return;
+ const o={duration:stop?480:260,easing:'cubic-bezier(.16,1,.3,1)'};
+ if(!stop){r.animate([{r:still.matches?'5px':'8px'},{r:'3.2px'}],o);return}
+ r.style.stroke=`var(--${l})`;
+ r.animate(still.matches?[{opacity:1},{opacity:0}]:[{opacity:1,r:'18px'},{opacity:0,r:'46px'}],o);
+}
+const idle=$('#say').textContent;
+function begin(){STEP=60/S.bpm/4;step=0;hits=[];t0=next=ac.currentTime+.08;out.gain.cancelScheduledValues(0);out.gain.setValueAtTime(S.vol,ac.currentTime)}
+async function start(){
+ try{if(!ac)setup();await ac.resume()}catch{$('#say').textContent='This browser blocked the sound. Try again, or open the page in another browser.';return}
+ if(running)return;
+ running=true;wire();begin();timer=setInterval(tick,30);tick();frame();
+ root.classList.add('night');$('#plab').textContent='Stop the trains';$('#ico').setAttribute('d','M3 3h14v14H3z');
+ $('#say').textContent='Turn a line off to silence its train.';
+}
+function stop(){
+ running=false;clearInterval(timer);cancelAnimationFrame(raf);out.gain.setTargetAtTime(0,ac.currentTime,.04);
+ for(const l of ids)$('#t-'+l).style.display='none';
+ root.classList.remove('night');$('#plab').textContent='Run trains with sound';$('#ico').setAttribute('d','M4 2l14 8-14 8z');$('#say').textContent=idle;
+}
+
+/* ---- controls ---- */
+$('#keys').innerHTML=ids.map(k=>`<button id="k-${k}" data-l="${k}" aria-pressed="true" class="${k=='ai'?'dk':''}" style="--c:var(--${k})">${L[k]}</button>`).join('');
+$('#list').innerHTML=P.map(p=>`<li><b>${p.go.length?`<a href="${p.go[0][1]}">${p.n}</a>`:p.n}</b><p>${p.what}</p><span class="ls">${tags(p)}</span><em>${p.s}</em></li>`).join('');
+map.addEventListener('click',e=>{const s=e.target.closest('.st');if(s)pick(s.dataset.id,true)});
+map.addEventListener('keydown',e=>{const s=e.target.closest('.st');if(s&&(e.key=='Enter'||e.key==' ')){e.preventDefault();pick(s.dataset.id,true)}});
+$('#play').onclick=()=>running?stop():start();
+$('#keys').onclick=e=>{const b=e.target.closest('button');if(!b)return;const l=b.dataset.l;on[l]=!on[l];b.setAttribute('aria-pressed',on[l]);dim();if(ac)bus[l].gain.setTargetAtTime(on[l]?1:0,ac.currentTime,.015)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)stop()});
+mq.addEventListener('change',draw);
+draw();pick(cur);
+}
+</script>
+</body>
+</html>
