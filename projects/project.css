@@ -1,0 +1,33 @@
+.intro{display:grid;gap:14px;padding-block:24px 32px}
+.intro .what{font-size:1.25rem;line-height:1.4}
+.wide{max-width:960px}
+figcaption{max-width:none;color:var(--soft);font-size:.9375rem;margin-top:8px}
+.story{display:grid;gap:48px;padding-top:48px}
+section{display:grid;gap:14px;scroll-margin-top:24px}
+.body ul,.body ol{display:grid;gap:10px;max-width:66ch}
+.body li{padding-left:26px;position:relative;text-wrap:pretty}
+.body ul li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:6px;border-radius:3px;background:var(--line)}
+.body ol{counter-reset:n}
+.body ol li{counter-increment:n;padding-left:34px}
+.body ol li::before{content:counter(n);position:absolute;left:0;font-weight:800}
+table{border-collapse:collapse;width:100%;max-width:66ch;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--rule)}
+thead th{border-bottom:3px solid var(--ink)}
+tbody th{font-weight:400}
+footer{margin-top:56px;padding-block:24px 64px}
+footer .go{gap:0 32px}
+.strip{display:none}
+
+/* Wide screens get the page as a line on the map: one stop per section. */
+@media(min-width:62em){
+ .story{grid-template-columns:250px minmax(0,1fr);gap:0 56px}
+ .body{display:grid;gap:56px}
+ .strip{display:block;position:sticky;top:32px;align-self:start}
+ .strip li{position:relative;padding:0 0 22px 40px;line-height:1.25}
+ .strip li::before{content:"";position:absolute;left:8px;top:10px;bottom:-10px;width:10px;background:var(--line)}
+ .strip li:last-child{padding-bottom:0}.strip li:last-child::before{display:none}
+ .strip li::after{content:"";position:absolute;left:0;top:-3px;width:26px;height:26px;border-radius:50%;border:5px solid var(--ink);background:var(--stop)}
+ .strip a{font-weight:600;text-decoration-color:transparent;display:block;min-height:24px}
+ .strip a:hover{text-decoration-color:currentColor}
+}
+@media(max-width:61.99em){.body{display:grid;gap:48px}}

@@ -3,40 +3,21 @@
 <head>
 <meta charset="utf-8">
 <title>Gabriel De Oliveira, software engineer</title>
-<meta name="description" content="Software engineer in New York. Games, apps, AI and cloud projects on a transit map, with trains that play a note at every stop.">
+<meta name="description" content="Software engineer at Publicis Sapient in New York. Games, apps, AI and cloud projects on a transit map, with trains that play a note at every stop.">
 <meta property="og:title" content="Gabriel De Oliveira, software engineer">
-<meta property="og:description" content="Software engineer in New York. Games, apps, AI and cloud projects on a transit map, with trains that play a note at every stop.">
+<meta property="og:description" content="Software engineer at Publicis Sapient in New York. Games, apps, AI and cloud projects on a transit map, with trains that play a note at every stop.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gdeoliveira03.github.io/">
+<meta property="og:image" content="https://gdeoliveira03.github.io/media/map-share.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 16h32' stroke='%23d42a33' stroke-width='8'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23fff' stroke='%2315181b' stroke-width='5'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="site.css">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#fff,#121416);--ink:light-dark(#15181b,#f3f2ee);--soft:light-dark(#50585f,#b3b8bb);
---water:light-dark(#d5e8ec,#1b262a);--plate:light-dark(#15181b,#f3f2ee);--onplate:light-dark(#fff,#121416);
---rule:light-dark(#d3d8da,#353b3f);--stop:light-dark(#fff,#121416);
---games:light-dark(#d42a33,#ff6b6f);--apps:light-dark(#1f5be0,#6f9bff);--ai:light-dark(#f2a900,#ffc02e);--cloud:light-dark(#0a7d5c,#25bf92)}
-:root.night{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.5 Overpass,"Trebuchet MS",sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
-::selection{background:var(--ai);color:#15181b}
-h1,h2,p,ul{margin:0}p,dd{text-wrap:pretty;max-width:66ch}ul{padding:0;list-style:none}
-h1{font-size:clamp(2rem,4vw,2.875rem);line-height:1.05;font-weight:800;letter-spacing:-.02em}
-h2{font-size:1.75rem;line-height:1.1;font-weight:800;letter-spacing:-.01em}
-a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--apps);outline-offset:3px}
-header,main,footer{max-width:1240px;margin-inline:auto;padding-inline:max(16px,3vw)}
-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;padding-block:24px 12px}
-header p{color:var(--soft);margin-top:4px}
-nav{display:flex;flex-wrap:wrap;gap:0 24px}
-nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-decoration-thickness:2px;text-underline-offset:.2em}
-
 #board{position:relative;display:grid;gap:24px}
 #map{display:block;width:100%;height:auto;overflow:visible;clip-path:inset(-400px -100vw 0 -100vw)}
-header,#info,#ctl,#all{position:relative;z-index:1}
+header,#info,#ctl,.stops{position:relative;z-index:1}
 #map text{font:600 18px Overpass,"Trebuchet MS",sans-serif;fill:var(--ink)}
 #map .water{fill:var(--water)}
 .line{fill:none;stroke-width:10;stroke-linecap:round;transition:opacity .25s}
@@ -56,17 +37,9 @@ header,#info,#ctl,#all{position:relative;z-index:1}
 .train rect{stroke:var(--bg);stroke-width:2.5}
 
 #info{display:flex;flex-direction:column;gap:10px}
-#info .top{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
-#info .state{font-weight:600;color:var(--soft)}
-#info dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;margin:0}
-#info dt{color:var(--soft)}#info dd{margin:0}
-#info .go{display:flex;flex-wrap:wrap;gap:0 22px;font-weight:600}
-#info .go a{min-height:44px;display:inline-flex;align-items:center}
-.tag{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
-.tag::before{content:"";width:20px;height:8px;border-radius:4px;background:var(--c)}
 
 #ctl{display:grid;gap:12px;align-content:start}
-#play{min-height:52px;border:0;border-radius:26px;padding:4px 22px 4px 18px;white-space:nowrap;background:var(--plate);color:var(--onplate);font-weight:800;display:inline-flex;align-items:center;gap:10px;justify-self:start;transition:transform .15s ease-out}
+#play{min-height:52px;border:0;border-radius:26px;padding:4px 22px 4px 18px;text-align:left;background:var(--plate);color:var(--onplate);font-weight:800;display:inline-flex;align-items:center;gap:10px;justify-self:start;transition:transform .15s ease-out}
 #play:active{transform:scale(.96)}
 #play svg{width:20px;height:20px;fill:currentColor;flex:none}
 #keys{display:flex;flex-wrap:wrap;gap:8px}
@@ -75,34 +48,43 @@ header,#info,#ctl,#all{position:relative;z-index:1}
 #keys button[aria-pressed=false]{background:transparent;color:var(--ink)!important;text-decoration:line-through}
 #say{color:var(--soft);font-size:.9375rem}
 
-#all{padding-block:56px 40px}
-#all ul{margin-top:14px;border-top:3px solid var(--ink)}
-#all li{display:grid;grid-template-columns:minmax(0,13fr) minmax(0,24fr) minmax(0,10fr) minmax(0,6fr);gap:4px 24px;padding-block:14px;border-bottom:1px solid var(--rule);align-items:baseline}
-#all li b{font-weight:800;font-size:1.125rem}
-#all b a,footer a{display:inline-block;padding-block:10px;margin-block:-10px}
-#all li span.ls{display:flex;flex-wrap:wrap;gap:0 14px}
-#all li em{font-style:normal;font-weight:600}
-footer{padding-block:20px 48px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+.stops{padding-top:56px}
+.stops h2{margin-bottom:20px}
+.text{display:flex;flex-direction:column;gap:10px}
+.lead,.cards{display:grid;gap:40px 24px}
+.proj{display:grid;gap:16px 32px;align-content:start}
+.cards{margin-top:40px}
+.rows{border-top:3px solid var(--ink)}
+.rows .proj{padding-block:20px;border-bottom:1px solid var(--rule)}
+footer{padding-block:56px 64px;display:grid;gap:14px}
 
+@media(min-width:41.25em){
+ .lead .proj,.cards .proj{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+ .rows .text{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:auto auto auto 1fr;gap:6px 32px}
+ .rows .what{grid-area:1/2/3/3}.rows .facts{grid-area:3/2/5/3}
+}
 @media(min-width:77.5em){
  #map{margin-top:32px}
  #info{position:absolute;left:57%;right:0;top:0}
  #ctl{position:absolute;left:47.5%;width:44%;top:64.6%}
+ .lead .proj{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:center}
+ .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .cards .proj{grid-template-columns:minmax(0,1fr)}
 }
 @media(min-width:41.25em) and (max-width:77.49em){
- #board{grid-template-columns:minmax(0,430px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:32px}
+ #board{grid-template-columns:minmax(0,min(430px,50%)) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:32px}
  #map{grid-area:1/1/3/2}#info{grid-area:1/2;min-height:330px}#ctl{grid-area:2/2}
 }
-@media(max-width:41.24em){#all li{grid-template-columns:minmax(0,1fr) auto}#all li p{grid-column:1/3;grid-row:2}#all li .ls{grid-column:1/3;grid-row:3}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<noscript><style>#board,#hint{display:none}</style></noscript>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header>
- <div><h1>Gabriel De Oliveira</h1><p>Software engineer in New York. Pick a stop to see the project.</p></div>
- <nav aria-label="Profile"><a id="resume" href="Gabriel_De_Oliveira_Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="https://github.com/gdeoliveira03">GitHub</a><a href="https://www.linkedin.com/in/gabrieldeo-swe/">LinkedIn</a></nav>
+ <div><h1>Gabriel De Oliveira</h1><p>Software engineer at Publicis Sapient in New York. <span id="hint">Pick a stop to see the project.</span></p></div>
+ <nav aria-label="Profile"><a id="resume" href="Gabriel_De_Oliveira_Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="https://github.com/gdeoliveira03">GitHub</a><a href="https://www.linkedin.com/in/gabrieldeo-swe/">LinkedIn</a><a href="mailto:gabrieldeo03@gmail.com">Email</a></nav>
 </header>
-<main>
+<main id="main">
  <div id="board">
   <section id="ctl" aria-label="Trains and sound">
    <button id="play"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="ico" d="M4 2l14 8-14 8z"/></svg><span id="plab">Run trains with sound</span></button>
@@ -112,23 +94,105 @@ footer{padding-block:20px 48px;color:var(--soft);display:flex;flex-wrap:wrap;gap
   <svg id="map" role="group" aria-label="Map of projects. Each stop is a button."></svg>
   <section id="info" aria-live="polite"></section>
  </div>
- <section id="all"><h2>All stops</h2><ul id="list"></ul></section>
+ <section class="stops">
+  <h2>Featured projects</h2>
+  <div class="lead">
+   <article class="proj" id="about-last-ember" data-id="ember" data-lines="games">
+    <video class="shot" src="media/last-ember.mp4" poster="media/last-ember.webp" width="960" height="540" muted loop playsinline controls preload="none" aria-label="Silent clip of Last Ember: small creatures climb a glowing heap of cinders under a night sky and carry them home"></video>
+    <div class="text">
+     <div class="top"><h3>Last Ember</h3><span class="state">Live</span></div>
+     <div class="top"><span class="tag games">Games</span></div>
+     <p class="what">An idle game you can actually finish. Strike the last ember of the sun, carry its cinders home and thaw the world.</p>
+     <dl class="facts"><dt>My part</dt><dd>Solo project, runs in the browser and works offline</dd><dt>Built with</dt><dd>JavaScript, Canvas, Web Audio, no dependencies</dd></dl>
+     <div class="go"><a href="https://gdeoliveira03.github.io/last-ember/">Play Last Ember</a><a href="projects/last-ember.html" aria-label="How I built it: Last Ember">How I built it</a><a href="https://github.com/gdeoliveira03/last-ember" aria-label="View code for Last Ember">View code</a></div>
+    </div>
+   </article>
+  </div>
+  <div class="cards">
+   <article class="proj" id="about-afkpatches" data-id="afk" data-lines="games apps ai">
+    <img class="shot" src="media/afkpatches.webp" width="1440" height="810" loading="lazy" alt="AFKPatches showing what changed in Cyberpunk 2077 since March 1, 2026">
+    <div class="text">
+     <div class="top"><h3>AFKPatches</h3><span class="state">In progress</span></div>
+     <div class="top"><span class="tag games">Games</span><span class="tag apps">Apps</span><span class="tag ai">AI</span></div>
+     <p class="what">Tells PC gamers what changed in a game since they last played, with a link to the official post behind every claim.</p>
+     <dl class="facts"><dt>My part</dt><dd>Solo project, open source</dd><dt>Built with</dt><dd>TypeScript, Postgres</dd></dl>
+     <div class="go"><a href="projects/afkpatches.html" aria-label="How I built it: AFKPatches">How I built it</a><a href="https://github.com/gdeoliveira03/afkpatches" aria-label="View code for AFKPatches">View code</a></div>
+    </div>
+   </article>
+   <article class="proj" id="about-dr-brain" data-id="brain" data-lines="games apps ai">
+    <img class="shot" src="media/dr-brain.webp" width="1440" height="810" loading="lazy" alt="A Dr Brain puzzle: a grid with rocks and cookies beside the run buttons and the program being built">
+    <div class="text">
+     <div class="top"><h3>Dr Brain</h3><span class="state">Live</span></div>
+     <div class="top"><span class="tag games">Games</span><span class="tag apps">Apps</span><span class="tag ai">AI</span></div>
+     <p class="what">A site of browser puzzle games that people can play by hand and AI agents can play through an API.</p>
+     <dl class="facts"><dt>My part</dt><dd>Built player accounts, the leaderboard, undo and redo, and saved sessions</dd><dt>Built with</dt><dd>Go, GraphQL, Svelte, TypeScript, PostgreSQL</dd></dl>
+     <div class="go"><a href="https://drbrain.wricardo.net/">Play Dr Brain</a><a href="projects/dr-brain.html" aria-label="How I built it: Dr Brain">How I built it</a></div>
+    </div>
+   </article>
+   <article class="proj" id="about-devicecheck" data-id="device" data-lines="games">
+    <video class="shot" src="media/devicecheck.mp4" poster="media/devicecheck.webp" width="1200" height="566" muted loop playsinline controls preload="none" aria-label="Silent clip of DeviceCheck: one game menu previewed on six screen sizes, with a list of the problems it found"></video>
+    <div class="text">
+     <div class="top"><h3>DeviceCheck</h3><span class="state">Live</span></div>
+     <div class="top"><span class="tag games">Games</span></div>
+     <p class="what">A Roblox Studio plugin that previews a game’s interface on every screen size and flags mobile layout problems.</p>
+     <dl class="facts"><dt>My part</dt><dd>Solo project, sold on the Creator Store</dd><dt>Built with</dt><dd>Luau</dd></dl>
+     <div class="go"><a href="https://create.roblox.com/store/asset/125085879960315">View on the Creator Store</a></div>
+    </div>
+   </article>
+  </div>
+ </section>
+ <section class="stops">
+  <h2>More stops</h2>
+  <div class="rows">
+   <article class="proj" id="about-lost-in-the-booty" data-id="booty" data-lines="games">
+    <div class="text">
+     <div class="top"><h3>Lost in the Booty</h3><span class="state">Finished</span></div>
+     <div class="top"><span class="tag games">Games</span></div>
+     <p class="what">A pirate roguelike. You play as Scruffy, an undead pirate with elemental powers, and fight through dungeons where every boss you beat makes you stronger.</p>
+     <dl class="facts"><dt>My part</dt><dd>Built the dungeons with procedural generation and wrote the AI behavior for the enemies and bosses</dd><dt>Built with</dt><dd>Unity, C#</dd></dl>
+     <div class="go"><a href="https://github.com/gdeoliveira03/Lost-In-The-Booty" aria-label="View code for Lost in the Booty">View code</a></div>
+    </div>
+   </article>
+   <article class="proj" id="about-nirali-beauty" data-id="nirali" data-lines="apps cloud">
+    <div class="text">
+     <div class="top"><h3>Nirali Beauty</h3><span class="state">Finished</span></div>
+     <div class="top"><span class="tag apps">Apps</span><span class="tag cloud">Cloud</span></div>
+     <p class="what">A full-stack store for luxury beauty products, built on microservices with secure sign-in.</p>
+     <dl class="facts"><dt>My part</dt><dd>Built user sign-in and the password reset flow, and set up the AWS network: subnets, gateways, routing and load balancer</dd><dt>Built with</dt><dd>Spring Boot, React, AWS, Jenkins, Docker</dd></dl>
+    </div>
+   </article>
+   <article class="proj" id="about-nemours" data-id="nemours" data-lines="apps">
+    <div class="text">
+     <div class="top"><h3>Nemours</h3><span class="state">Finished</span></div>
+     <div class="top"><span class="tag apps">Apps</span></div>
+     <p class="what">Nemours Family Resource Center: a mobile app that connects people who need support with organizations that can provide it.</p>
+     <dl class="facts"><dt>My part</dt><dd>Built the request feed, sorting and filtering by distance, and address autocomplete</dd><dt>Built with</dt><dd>Flutter, Supabase, Mapbox</dd></dl>
+    </div>
+   </article>
+   <article class="proj" id="about-mcpilot" data-id="pilot" data-lines="ai cloud">
+    <div class="text">
+     <div class="top"><h3>McPilot</h3><span class="state">Finished</span></div>
+     <div class="top"><span class="tag ai">AI</span><span class="tag cloud">Cloud</span></div>
+     <p class="what">A VS Code extension that turns plain English into a Terraform template, ready to run on AWS.</p>
+     <dl class="facts"><dt>My part</dt><dd>Integrated Azure OpenAI with automatic retries, and engineered the prompt template that turns plain-English requests into clean, code-only Terraform</dd><dt>Built with</dt><dd>Node.js, VS Code API, Azure OpenAI, AWS</dd></dl>
+     <div class="go"><a href="https://marketplace.visualstudio.com/items?itemName=mcpilot.mcpilot">View on the VS Code Marketplace</a></div>
+    </div>
+   </article>
+  </div>
+ </section>
 </main>
-<footer><a href="https://www.linkedin.com/in/gabrieldeo-swe/">Message me on LinkedIn</a></footer>
+<footer>
+ <h2>About me</h2>
+ <p>I’m an associate software engineer at Publicis Sapient, where I build microservices and frontend features for client projects. I have a computer science degree from the University of Central Florida, where I was also a teaching assistant for C and data structures. On my own time I build games and AI tools, often with Claude Code.</p>
+ <p>Email me at <a href="mailto:gabrieldeo03@gmail.com">gabrieldeo03@gmail.com</a> or <a href="https://www.linkedin.com/in/gabrieldeo-swe/">message me on LinkedIn</a>.</p>
+</footer>
+<script src="clips.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
 const L={games:'Games',apps:'Apps',ai:'AI',cloud:'Cloud'};
-const gh='https://github.com/gdeoliveira03/';
-const P=[
- {id:'afk',n:'AFKPatches',l:['games','apps','ai'],s:'In progress',what:'Tells PC gamers what changed in a game since they last played, with a link to the official post behind every claim.',me:'Solo project, open source',w:'TypeScript, Postgres',go:[['View code',gh+'afkpatches']]},
- {id:'ember',n:'Last Ember',l:['games'],s:'Live',what:'An idle game you can actually finish. Strike the last ember of the sun, carry its cinders home and thaw the world.',me:'Solo project, runs in the browser and works offline',w:'JavaScript, Canvas, Web Audio, no dependencies',go:[['Play Last Ember','https://gdeoliveira03.github.io/last-ember/'],['View code',gh+'last-ember']]},
- {id:'device',n:'DeviceCheck',l:['games'],s:'Live',what:'A Roblox Studio plugin that previews a game’s interface on every screen size and flags mobile layout problems.',me:'Solo project, sold on the Creator Store',w:'Luau',go:[['View on the Creator Store','https://create.roblox.com/store/asset/125085879960315']]},
- {id:'brain',n:'Dr Brain',l:['games','apps','ai'],s:'Live',what:'A site of browser puzzle games that people can play by hand and AI agents can play through an API.',me:'Built player accounts, the leaderboard, undo and redo, and saved sessions',w:'Go, GraphQL, Svelte, TypeScript, PostgreSQL',go:[['Play Dr Brain','https://drbrain.wricardo.net/']]},
- {id:'booty',n:'Lost in the Booty',l:['games'],s:'Finished',what:'A pirate roguelike. You play as Scruffy, an undead pirate with elemental powers, and fight through dungeons where every boss you beat makes you stronger.',me:'Built the dungeons with procedural generation and wrote the AI behavior for the enemies and bosses',w:'Unity, C#',go:[['View code',gh+'Lost-In-The-Booty']]},
- {id:'nirali',n:'Nirali Beauty',l:['apps','cloud'],s:'Finished',what:'A full-stack store for luxury beauty products, built on microservices with secure sign-in.',me:'Built user sign-in and the password reset flow, and set up the AWS network: subnets, gateways, routing and load balancer',w:'Spring Boot, React, AWS, Jenkins, Docker',go:[]},
- {id:'nemours',n:'Nemours',l:['apps'],s:'Finished',what:'Nemours Family Resource Center: a mobile app that connects people who need support with organizations that can provide it.',me:'Built the request feed, sorting and filtering by distance, and address autocomplete',w:'Flutter, Supabase, Mapbox',go:[]},
- {id:'pilot',n:'McPilot',l:['ai','cloud'],s:'Finished',what:'A VS Code extension that turns plain English into a Terraform template, ready to run on AWS.',me:'Integrated Azure OpenAI with automatic retries, and engineered the prompt template that turns plain-English requests into clean, code-only Terraform',w:'Node.js, VS Code API, Azure OpenAI, AWS',go:[['View on the VS Code Marketplace','https://marketplace.visualstudio.com/items?itemName=mcpilot.mcpilot']]}];
+/* The project text lives in the page. The map reads each one from its article. */
+const P=[...document.querySelectorAll('.proj')].map(a=>({id:a.dataset.id,slug:a.id.slice(6),l:a.dataset.lines.split(' '),n:a.querySelector('h3').textContent,html:a.querySelector('.text').innerHTML.replaceAll('h3>','h2>')}));
 const by=Object.fromEntries(P.map(p=>[p.id,p]));
 /* Which project each line calls at, in order. The song decides when (which 16th step). */
 const R={games:['booty','ember','device','brain','afk'],apps:['nemours','nirali','brain','afk'],ai:['brain','afk','pilot'],cloud:['nirali','pilot']};
@@ -187,7 +251,7 @@ const S={
    ai(t,{stop,m,o,at}){if(at%8==4)hiss(t,.15,.4,'bandpass',1500,'ai');else hiss(t,.09,.17,'highpass',7500,'ai');if(stop)ep('ai',t,fold(m,72)+o,.09,.5)}}
 };
 const on={games:true,apps:true,ai:true,cloud:true};
-let cur='afk',geo={},running=false;
+let cur='ember',geo={},running=false;
 
 /* ---- drawing ---- */
 const map=$('#map'),root=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)'),mq=matchMedia('(min-width:77.5em)'),phone=matchMedia('(max-width:41.24em)');
@@ -211,11 +275,11 @@ function draw(){
 }
 function along(l,q){const a=geo[l].at;let i=0;while(i<a.length-2&&q>a[i+1][0])i++;const[s1,d1]=a[i],[s2,d2]=a[i+1];return d1+(d2-d1)*Math.min(1,(q-s1)/(s2-s1))}
 function dim(){for(const e of document.querySelectorAll('.line,.beat'))e.classList.toggle('off',!on[e.dataset.l])}
-const tags=p=>p.l.map(l=>`<span class="tag" style="--c:var(--${l})">${L[l]}</span>`).join('');
 function pick(id,user){
  cur=id;const p=by[id];
  for(const e of document.querySelectorAll('.st'))e.setAttribute('aria-pressed',e.dataset.id==id);
- $('#info').innerHTML=`<div class="top"><h2>${p.n}</h2><span class="state">${p.s}</span></div><div class="top">${tags(p)}</div><p>${p.what}</p><dl><dt>My part</dt><dd>${p.me}</dd><dt>Built with</dt><dd>${p.w}</dd></dl>${p.go.length?`<div class="go">${p.go.map(([t,u])=>`<a href="${u}">${t}</a>`).join('')}</div>`:''}`;
+ $('#info').innerHTML=p.html;
+ if(user)history.replaceState(null,'','#'+p.slug);
  if(user&&phone.matches)$('#info').scrollIntoView({block:'center',behavior:still.matches?'auto':'smooth'});
 }
 
@@ -263,14 +327,17 @@ function stop(){
 
 /* ---- controls ---- */
 $('#keys').innerHTML=ids.map(k=>`<button id="k-${k}" data-l="${k}" aria-pressed="true" class="${k=='ai'?'dk':''}" style="--c:var(--${k})">${L[k]}</button>`).join('');
-$('#list').innerHTML=P.map(p=>`<li><b>${p.go.length?`<a href="${p.go[0][1]}">${p.n}</a>`:p.n}</b><p>${p.what}</p><span class="ls">${tags(p)}</span><em>${p.s}</em></li>`).join('');
 map.addEventListener('click',e=>{const s=e.target.closest('.st');if(s)pick(s.dataset.id,true)});
 map.addEventListener('keydown',e=>{const s=e.target.closest('.st');if(s&&(e.key=='Enter'||e.key==' ')){e.preventDefault();pick(s.dataset.id,true)}});
 $('#play').onclick=()=>running?stop():start();
 $('#keys').onclick=e=>{const b=e.target.closest('button');if(!b)return;const l=b.dataset.l;on[l]=!on[l];b.setAttribute('aria-pressed',on[l]);dim();if(ac)bus[l].gain.setTargetAtTime(on[l]?1:0,ac.currentTime,.015)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)stop()});
 mq.addEventListener('change',draw);
-draw();pick(cur);
+/* Each stop has its own link, such as #last-ember. */
+const linked=()=>P.find(p=>'#'+p.slug==location.hash);
+addEventListener('hashchange',()=>{const p=linked();if(p)pick(p.id)});
+draw();pick(linked()?.id??cur);
+if(linked()&&phone.matches)$('#info').scrollIntoView({block:'center'});
 }
 </script>
 </body>

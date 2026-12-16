@@ -1,0 +1,36 @@
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#121416);--ink:light-dark(#15181b,#f3f2ee);--soft:light-dark(#50585f,#b3b8bb);
+--water:light-dark(#d5e8ec,#1b262a);--plate:light-dark(#15181b,#f3f2ee);--onplate:light-dark(#fff,#121416);
+--rule:light-dark(#d3d8da,#353b3f);--stop:light-dark(#fff,#121416);
+--games:light-dark(#d42a33,#ff6b6f);--apps:light-dark(#1f5be0,#6f9bff);--ai:light-dark(#f2a900,#ffc02e);--cloud:light-dark(#0a7d5c,#25bf92)}
+:root.night{color-scheme:dark}
+*,::before,::after{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.5 Overpass,"Trebuchet MS",sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+::selection{background:var(--ai);color:#15181b}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}
+p,dd,figcaption{text-wrap:pretty;max-width:66ch}
+h1{font-size:clamp(2rem,4vw,2.875rem);line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:1.75rem;line-height:1.1;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:1.375rem;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+a{color:inherit;overflow-wrap:anywhere;text-underline-offset:.2em;text-decoration-thickness:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--apps);outline-offset:3px}
+header,main,footer{max-width:1240px;margin-inline:auto;padding-inline:max(16px,3vw)}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;padding-block:24px 12px}
+header p{color:var(--soft);margin-top:4px}
+nav{display:flex;flex-wrap:wrap;gap:0 24px}
+nav a,.go a{min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+
+.top{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.state{font-weight:600;color:var(--soft)}
+.tag{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.tag::before{content:"";width:20px;height:8px;border-radius:4px;background:var(--c)}
+.games{--c:var(--games)}.apps{--c:var(--apps)}.ai{--c:var(--ai)}.cloud{--c:var(--cloud)}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px}
+.facts dt{color:var(--soft)}
+.go{display:flex;flex-wrap:wrap;gap:0 22px}
+.shot{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#1d1f21;border-radius:10px;outline:1px solid light-dark(#0000001a,#ffffff1a);outline-offset:-1px}
+.skip{position:absolute;left:16px;top:8px;z-index:2;padding:8px 16px;background:var(--plate);color:var(--onplate);font-weight:600}
+.skip:not(:focus){clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

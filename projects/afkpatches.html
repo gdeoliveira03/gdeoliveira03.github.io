@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AFKPatches, by Gabriel De Oliveira</title>
+<meta name="description" content="Tells PC gamers what changed in a game since they last played, with a link to the official post behind every claim.">
+<meta property="og:title" content="AFKPatches, by Gabriel De Oliveira">
+<meta property="og:description" content="Tells PC gamers what changed in a game since they last played, with a link to the official post behind every claim.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gdeoliveira03.github.io/projects/afkpatches.html">
+<meta property="og:image" content="https://gdeoliveira03.github.io/media/afkpatches-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 16h32' stroke='%23d42a33' stroke-width='8'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23fff' stroke='%2315181b' stroke-width='5'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="project.css">
+</head>
+<body style="--line:var(--apps)">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+ <nav aria-label="Site"><a href="../index.html#afkpatches">Back to the map</a></nav>
+ <nav aria-label="Profile"><a href="../Gabriel_De_Oliveira_Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="https://github.com/gdeoliveira03">GitHub</a><a href="https://www.linkedin.com/in/gabrieldeo-swe/">LinkedIn</a><a href="mailto:gabrieldeo03@gmail.com">Email</a></nav>
+</header>
+<main id="main">
+ <div class="intro">
+  <div class="top"><h1>AFKPatches</h1><span class="state">In progress</span></div>
+  <div class="top"><span class="tag games">Games</span><span class="tag apps">Apps</span><span class="tag ai">AI</span></div>
+  <p class="what">Tells PC gamers what changed in a game since they last played, with a link to the official post behind every claim.</p>
+  <dl class="facts"><dt>My part</dt><dd>Solo project, open source</dd><dt>Built with</dt><dd>TypeScript, Next.js, Postgres and Claude Haiku 5.5, with Claude Code</dd><dt>Status</dt><dd>Runs on my own machine, not online yet</dd></dl>
+  <div class="go"><a href="https://github.com/gdeoliveira03/afkpatches">View code</a></div>
+ </div>
+ <figure class="wide"><img class="shot" src="../media/afkpatches.webp" width="1440" height="810" alt="AFKPatches showing what changed in Cyberpunk 2077 since March 1, 2026: a timeline of updates, then a list of the biggest changes with links"></figure>
+ <div class="story">
+  <nav class="strip" aria-label="On this page"><ol><li><a href="#why-i-made-it">Why I made it</a></li><li><a href="#from-post-to-change">From post to change</a></li><li><a href="#the-hardest-part">The hardest part</a></li><li><a href="#checking-the-ai">Checking the AI</a></li><li><a href="#what-went-wrong">What went wrong</a></li><li><a href="#whats-left">What’s left</a></li></ol></nav>
+  <div class="body">
+   <section id="why-i-made-it">
+    <h2>Why I made it</h2>
+    <p>I play a lot of different games, sometimes with years between visits. When I come back, I want to know what got stronger or weaker since last time. On Steam, those changes are mixed in with sales, events and trailers.</p>
+    <p>So I made something I’d use myself and share with my friends. AFKPatches asks for the game and the day you last played, then shows up to ten of the biggest changes since.</p>
+    <p>I also wanted more experience building something new with AI. It’s one of the first solo projects I’ve fully owned and made open source.</p>
+   </section>
+   <section id="from-post-to-change">
+    <h2>From post to change</h2>
+    <ol>
+     <li>It collects official Steam posts for 12 games.</li>
+     <li>Claude reads each post, decides if it’s a patch, and lists what changed. Every change needs a size and a quote copied from the post.</li>
+     <li>Code checks that the quote is really in the post. If it isn’t, the change is dropped.</li>
+     <li>The page shows the biggest changes since your date, each with a link to its post. The link comes from Steam, never from the AI.</li>
+    </ol>
+    <p>The AI work is done before you arrive, so opening a page makes no AI calls. Sorting 984 posts cost 36 cents.</p>
+   </section>
+   <section id="the-hardest-part">
+    <h2>The hardest part</h2>
+    <p>The hardest part was getting the AI to tell a real patch from everything else a studio posts. An announcement can sound like a patch without listing any changes. An event can list plenty of changes that are gone a week later.</p>
+    <p>The rule is that a patch lists specific changes to the base game, and those changes last. In the first test, the AI called three posts patches that weren’t. Two were Overwatch posts about changes inside a temporary event or mode.</p>
+    <p>I added that case to its instructions and ran the same posts again, with no false alarms. It still isn’t perfect. In the final test, a Rust Halloween event got past it.</p>
+   </section>
+   <section id="checking-the-ai">
+    <h2>Checking the AI</h2>
+    <p>I split a set of labeled posts in two. The AI’s instructions could only be changed using the first half. The second half gave the final score, next to a simple keyword rule:</p>
+    <table>
+     <thead><tr><th scope="col">74 posts</th><th scope="col">Patches found</th><th scope="col">Right when it says “patch”</th></tr></thead>
+     <tbody>
+      <tr><th scope="row">Claude</th><td>41 of 42</td><td>95.3%</td></tr>
+      <tr><th scope="row">Keyword rule</th><td>37 of 42</td><td>94.9%</td></tr>
+     </tbody>
+    </table>
+    <p>It’s a small test, and most of the labels were written by AI too, so expect mistakes it can’t show.</p>
+   </section>
+   <section id="what-went-wrong">
+    <h2>What went wrong</h2>
+    <ul>
+     <li>The AI alone couldn’t tell which games post full patch notes on Steam. It counted big announcements, so Overwatch and No Man’s Sky got the wrong label. Now a post has to pass the keyword rule too.</li>
+     <li>Some games keep their full notes on their own site. The page links to those and says that changes may be missing.</li>
+     <li>The plan was to sign in with Steam and look up when you last played. In a test, Steam only shared those dates for the account that owned the key, so the page asks you instead.</li>
+    </ul>
+   </section>
+   <section id="whats-left">
+    <h2>What’s left</h2>
+    <p>Putting it online, then follow-up questions such as “is my build still good?”, answered only from the official notes.</p>
+   </section>
+  </div>
+ </div>
+</main>
+<footer>
+ <h2>Other stops</h2>
+ <div class="go"><a href="last-ember.html">Last Ember</a><a href="dr-brain.html">Dr Brain</a><a href="../index.html">All projects</a></div>
+</footer>
+</body>
+</html>

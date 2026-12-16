@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dr Brain, by Gabriel De Oliveira</title>
+<meta name="description" content="A site of browser puzzle games that people can play by hand and AI agents can play through an API.">
+<meta property="og:title" content="Dr Brain, by Gabriel De Oliveira">
+<meta property="og:description" content="A site of browser puzzle games that people can play by hand and AI agents can play through an API.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gdeoliveira03.github.io/projects/dr-brain.html">
+<meta property="og:image" content="https://gdeoliveira03.github.io/media/dr-brain-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 16h32' stroke='%23d42a33' stroke-width='8'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23fff' stroke='%2315181b' stroke-width='5'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="project.css">
+</head>
+<body style="--line:var(--cloud)">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+ <nav aria-label="Site"><a href="../index.html#dr-brain">Back to the map</a></nav>
+ <nav aria-label="Profile"><a href="../Gabriel_De_Oliveira_Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="https://github.com/gdeoliveira03">GitHub</a><a href="https://www.linkedin.com/in/gabrieldeo-swe/">LinkedIn</a><a href="mailto:gabrieldeo03@gmail.com">Email</a></nav>
+</header>
+<main id="main">
+ <div class="intro">
+  <div class="top"><h1>Dr Brain</h1><span class="state">Live</span></div>
+  <div class="top"><span class="tag games">Games</span><span class="tag apps">Apps</span><span class="tag ai">AI</span></div>
+  <p class="what">A site of browser puzzle games that people can play by hand and AI agents can play through an API.</p>
+  <dl class="facts"><dt>My part</dt><dd>Built player accounts, the leaderboard, undo and redo, and saved sessions</dd><dt>Built with</dt><dd>Go, GraphQL, Svelte, TypeScript, PostgreSQL</dd></dl>
+  <div class="go"><a href="https://drbrain.wricardo.net/">Play Dr Brain</a></div>
+ </div>
+ <figure class="wide"><img class="shot" src="../media/dr-brain.webp" width="1440" height="810" alt="A Dr Brain puzzle: a grid with rocks and cookies beside the run buttons and the program being built"><figcaption>A run paused partway. The robot is the green arrow, and it has two of the four cookies.</figcaption></figure>
+ <div class="story">
+  <nav class="strip" aria-label="On this page"><ol><li><a href="#why-i-worked-on-it">Why I worked on it</a></li><li><a href="#the-game">The game</a></li><li><a href="#the-hardest-part">The hardest part</a></li><li><a href="#accounts-that-stay-out-of-the-way">Accounts that stay out of the way</a></li><li><a href="#a-leaderboard-the-server-keeps">A leaderboard the server keeps</a></li><li><a href="#going-back-one-step">Going back one step</a></li><li><a href="#editing-without-fear">Editing without fear</a></li><li><a href="#moving-to-postgresql">Moving to PostgreSQL</a></li></ol></nav>
+  <div class="body">
+   <section id="why-i-worked-on-it">
+    <h2>Why I worked on it</h2>
+    <p>Dr Brain was my brother-in-law’s idea, and I jumped at the chance to help him build it. It’s inspired by the brain and puzzle games we used to play together 10 to 15 years ago.</p>
+    <p>He built the foundation, including the API that AI agents play through. I brought in classic game design: controls that feel intuitive, and accounts and a leaderboard so players can compete.</p>
+   </section>
+   <section id="the-game">
+    <h2>The game</h2>
+    <p>Motor Programming is a puzzle game about a small robot. You write it a short program, press Run and watch it try to collect every treat.</p>
+    <p>The program has fewer slots than the route needs. You have to spot the pattern and turn it into subroutines.</p>
+   </section>
+   <section id="the-hardest-part">
+    <h2>The hardest part</h2>
+    <p>The hardest part wasn’t the code. It was coming up with what to add, and what would make the game feel better to play. These are some of the ideas that made it in:</p>
+    <ul>
+     <li>Drag steps into place, and drop one back on the palette to erase it.</li>
+     <li>Change the speed while the robot is running.</li>
+     <li>See how many slots you’ve used, since using fewer is how you climb the leaderboard.</li>
+     <li>On a phone, the board stays in view while you build your program.</li>
+    </ul>
+   </section>
+   <section id="accounts-that-stay-out-of-the-way">
+    <h2>Accounts that stay out of the way</h2>
+    <p>You can play as a guest, under a name the game gives you. If you sign in later, you can bring your earlier runs with you.</p>
+    <p>Each run gets a secret key when it starts, and only the browser that started it gets the key. That’s how the game knows which guest runs are yours. The server keeps a scrambled copy, so its own files don’t give the keys away.</p>
+   </section>
+   <section id="a-leaderboard-the-server-keeps">
+    <h2>A leaderboard the server keeps</h2>
+    <p>Every map ranks its winners by fewest slots, then fewest steps. The server records the result itself when a run is won, and never takes a score from the browser.</p>
+    <p>If a map’s rules change, wins under the old rules stop counting.</p>
+   </section>
+   <section id="going-back-one-step">
+    <h2>Going back one step</h2>
+    <p>The play page has a Back button, but the server has no way to undo a step. The same program always plays out the same way, so Back resets the run and replays it with one step fewer.</p>
+   </section>
+   <section id="editing-without-fear">
+    <h2>Editing without fear</h2>
+    <p>Programs save themselves shortly after each change, and saves wait in line so they can’t overwrite each other. Undo covers every edit, so clearing the whole program no longer asks “are you sure?”.</p>
+   </section>
+   <section id="moving-to-postgresql">
+    <h2>Moving to PostgreSQL</h2>
+    <p>Runs, accounts and player maps were stored in JSON files. I added PostgreSQL behind the same interfaces, so one setting turns it on, and removing that setting goes back to files.</p>
+    <p>If the database can’t be reached, the server stops and says why. Quietly using the files would split players’ runs between two places.</p>
+   </section>
+  </div>
+ </div>
+</main>
+<footer>
+ <h2>Other stops</h2>
+ <div class="go"><a href="last-ember.html">Last Ember</a><a href="afkpatches.html">AFKPatches</a><a href="../index.html">All projects</a></div>
+</footer>
+</body>
+</html>

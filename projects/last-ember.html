@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Last Ember, by Gabriel De Oliveira</title>
+<meta name="description" content="An idle game you can actually finish. Strike the last ember of the sun, carry its cinders home and thaw the world.">
+<meta property="og:title" content="Last Ember, by Gabriel De Oliveira">
+<meta property="og:description" content="An idle game you can actually finish. Strike the last ember of the sun, carry its cinders home and thaw the world.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gdeoliveira03.github.io/projects/last-ember.html">
+<meta property="og:image" content="https://gdeoliveira03.github.io/media/last-ember-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 16h32' stroke='%23d42a33' stroke-width='8'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23fff' stroke='%2315181b' stroke-width='5'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="project.css">
+</head>
+<body style="--line:var(--games)">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+ <nav aria-label="Site"><a href="../index.html#last-ember">Back to the map</a></nav>
+ <nav aria-label="Profile"><a href="../Gabriel_De_Oliveira_Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="https://github.com/gdeoliveira03">GitHub</a><a href="https://www.linkedin.com/in/gabrieldeo-swe/">LinkedIn</a><a href="mailto:gabrieldeo03@gmail.com">Email</a></nav>
+</header>
+<main id="main">
+ <div class="intro">
+  <div class="top"><h1>Last Ember</h1><span class="state">Live</span></div>
+  <div class="top"><span class="tag games">Games</span></div>
+  <p class="what">An idle game you can actually finish. Strike the last ember of the sun, carry its cinders home and thaw the world.</p>
+  <dl class="facts"><dt>My part</dt><dd>Solo project: the idea, the game design, what got built and in what order, and shipping it</dd><dt>Built with</dt><dd>JavaScript, Canvas, Web Audio, no dependencies, with Claude Code</dd><dt>Length</dt><dd>About 7 to 9 hours if you play well</dd></dl>
+  <div class="go"><a href="https://gdeoliveira03.github.io/last-ember/">Play Last Ember</a><a href="https://github.com/gdeoliveira03/last-ember">View code</a></div>
+ </div>
+ <figure class="wide"><video class="shot" src="../media/last-ember.mp4" poster="../media/last-ember.webp" width="960" height="540" muted loop playsinline controls preload="none" aria-label="Silent clip of Last Ember: small creatures climb a glowing heap of cinders under a night sky and carry them home"></video><figcaption>About 20 minutes in. The ember is on the left, the heap is in the middle and home is on the right.</figcaption></figure>
+ <div class="story">
+  <nav class="strip" aria-label="On this page"><ol><li><a href="#why-i-made-it">Why I made it</a></li><li><a href="#how-it-plays">How it plays</a></li><li><a href="#the-hardest-part">The hardest part</a></li><li><a href="#a-bot-that-plays-the-whole-game">A bot that plays the whole game</a></li><li><a href="#what-the-bot-found">What the bot found</a></li><li><a href="#small-things-that-add-up">Small things that add up</a></li><li><a href="#the-laptop-that-slept">The laptop that slept</a></li><li><a href="#under-the-hood">Under the hood</a></li></ol></nav>
+  <div class="body">
+   <section id="why-i-made-it">
+    <h2>Why I made it</h2>
+    <p>I’ve always enjoyed game development, and lately I’ve been loving idle and incremental games. I wanted to see how I’d do making one of my own, taking inspiration from one of my favorites, (the) Gnorp Apologue.</p>
+    <p>It took a bit of everything: game design, UI, pixel art, sound, and the math behind the scaling. I wanted a full game to last longer than an hour or two without dragging on for weeks.</p>
+   </section>
+   <section id="how-it-plays">
+    <h2>How it plays</h2>
+    <p>You hit the ember and cinders fly off. Small creatures called Nubs carry some of them home, and that’s your money. The rest burn where they land and warm the ground. Enough warmth brings the next thaw, and each thaw unlocks something new.</p>
+    <p>So every cinder is either money or progress, and the game is about choosing between them. After ten thaws, there’s an ending.</p>
+   </section>
+   <section id="the-hardest-part">
+    <h2>The hardest part</h2>
+    <p>Incremental games can feel stale to play next to most other genres. The hardest part was making a UI that felt lively and interactive, in the world and in the upgrades menu.</p>
+    <p>The world grows as you play. Huts appear on the hills, lanterns line the path, buildings change as you upgrade them, and the winter night slowly turns to spring.</p>
+    <p>The menu had to match all that and still be comfortable to look through. At first every building had its own tab, so hiring meant clicking back and forth. Now each kind of Nub is one row in a single list, grouped by the job it does. Click a building in the valley and its row opens.</p>
+    <figure><img class="shot" src="../media/last-ember-late.webp" width="1280" height="720" loading="lazy" alt="Last Ember late in the game: a blue spring sky, a busy valley with huts and workers, and the upgrades menu listing each kind of Nub on one row"><figcaption>The same valley about six hours in, with the upgrades menu on the right.</figcaption></figure>
+   </section>
+   <section id="a-bot-that-plays-the-whole-game">
+    <h2>A bot that plays the whole game</h2>
+    <p>One full game takes most of a day, so playing it through by hand after every balance change doesn’t work. The rules run on their own, without any graphics, so a bot can play from start to finish in under 30 seconds.</p>
+    <p>It plays three full games and checks the pacing against set limits:</p>
+    <table>
+     <thead><tr><th scope="col">Check</th><th scope="col">Limit</th><th scope="col">Latest three games</th></tr></thead>
+     <tbody>
+      <tr><th scope="row">Time to finish</th><td>6 to 11 hours</td><td>6h 23m to 6h 37m</td></tr>
+      <tr><th scope="row">First purchase</th><td>Within 20 seconds</td><td>13 to 16 seconds</td></tr>
+      <tr><th scope="row">Longest wait between purchases</th><td>25 minutes</td><td>4 to 5 minutes</td></tr>
+      <tr><th scope="row">Every kind of Nub is worth hiring</th><td>At least 3% of the work</td><td>Passed</td></tr>
+     </tbody>
+    </table>
+    <p>A second tool uses the same bot to work out how much warmth each thaw should need.</p>
+   </section>
+   <section id="what-the-bot-found">
+    <h2>What the bot found</h2>
+    <p>The heap was full 93% of the time, and 92% of all cinders spilled off it. That was the best way to play, but the game showed a red warning as if you’d done something wrong.</p>
+    <ul>
+     <li>Spilled cinders now give a little warmth, so hitting the ember harder always helps.</li>
+     <li>A full heap now says it’s burning at its fastest, with no warning.</li>
+     <li>A new slider sends part of every delivery to the fire, so you choose between money and progress directly.</li>
+    </ul>
+   </section>
+   <section id="small-things-that-add-up">
+    <h2>Small things that add up</h2>
+    <ul>
+     <li>Undo takes back your last purchase for five seconds. Hold a button to keep buying, and one undo takes back the whole run.</li>
+     <li>Buttons show the number you have now and the number you’ll get.</li>
+     <li>The upgrades you earn from each thaw can be swapped for free, so a bad choice can’t ruin your game.</li>
+     <li>Nothing gives away a part of the game you haven’t reached.</li>
+    </ul>
+   </section>
+   <section id="the-laptop-that-slept">
+    <h2>The laptop that slept</h2>
+    <p>The game pays you for time away. A laptop left asleep for about 13 hours got credit for 24 minutes.</p>
+    <p>The clock that browsers use for animation can stop while the computer sleeps. The game now checks the real time too and uses whichever gap is longer.</p>
+   </section>
+   <section id="under-the-hood">
+    <h2>Under the hood</h2>
+    <p>There’s no framework and no build step. The rules never touch the screen or the clock, and their random numbers come from a seed, so the same start and the same moves always end the same way. That’s what lets a bot test the real game. There are also 41 automated tests.</p>
+   </section>
+  </div>
+ </div>
+</main>
+<footer>
+ <h2>Other stops</h2>
+ <div class="go"><a href="afkpatches.html">AFKPatches</a><a href="dr-brain.html">Dr Brain</a><a href="../index.html">All projects</a></div>
+</footer>
+<script src="../clips.js"></script>
+</body>
+</html>
